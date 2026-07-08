@@ -2,7 +2,7 @@ import Link from "next/link";
 
 // TODO(operator): after `share.streamlit.io` deploy, replace this with the live URL.
 // The Streamlit repo is JdeGraftJohnson/asi-treasury, entry point streamlit_app/app.py.
-const EMBED_URL = "https://asi-treasury.streamlit.app";
+const EMBED_URL = "https://jdegraftjohnson-asi-treasury-streamlit-appapp-lfspsb.streamlit.app";
 
 export const metadata = {
   title: "ASI Treasury Dashboard · John DeGraft-Johnson",
