@@ -108,47 +108,93 @@ export default function TreasuryDashboardPage() {
           padding: "0 16px 24px",
         }}
       >
-        <div
+        <a
+          href={EMBED_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           style={{
-            position: "relative",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 18,
+            textDecoration: "none",
+            color: "inherit",
             borderRadius: 12,
-            border: "1px solid rgba(255,255,255,0.10)",
-            overflow: "hidden",
-            background: "#000",
+            border: "1px solid rgba(52,211,153,0.25)",
+            background:
+              "radial-gradient(ellipse at top, rgba(52,211,153,0.10), transparent 70%), #0a0a12",
             boxShadow: "0 10px 32px rgba(0,0,0,0.45)",
-            height: "min(88vh, 960px)",
-            minHeight: 560,
+            height: "min(70vh, 640px)",
+            minHeight: 420,
+            padding: "48px 24px",
+            textAlign: "center",
+            transition: "transform 120ms ease, border-color 120ms ease",
           }}
         >
-          <iframe
-            src={EMBED_URL}
-            title="ASI Treasury dashboard"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+          <div
             style={{
-              width: "100%",
-              height: "100%",
-              border: "0",
-              display: "block",
-              background: "#0e1116",
+              fontSize: 10,
+              textTransform: "uppercase",
+              letterSpacing: "0.24em",
+              color: "#34d399",
+              fontWeight: 700,
             }}
-          />
-        </div>
-        <p
-          style={{
-            fontSize: 11,
-            color: "rgba(255,255,255,0.45)",
-            margin: "10px 4px 0",
-            maxWidth: 1100,
-          }}
-        >
-          Embedded from Streamlit Community Cloud. Data refreshes 4×/day on the GH Actions cron
-          (05:00 / 11:35 / 13:05 / 17:00 ET). If interactivity feels constrained inside the iframe, use{" "}
-          <a href={EMBED_URL} target="_blank" rel="noopener noreferrer" style={{ color: "#34d399" }}>
-            Open in new tab ↗
-          </a>
-          .
-        </p>
+          >
+            Live dashboard · Streamlit Community Cloud
+          </div>
+          <h2
+            style={{
+              fontSize: "clamp(24px, 3vw, 40px)",
+              fontWeight: 800,
+              margin: 0,
+              color: "rgba(255,255,255,0.96)",
+              maxWidth: 720,
+              lineHeight: 1.2,
+            }}
+          >
+            Open the ASI Treasury dashboard →
+          </h2>
+          <p
+            style={{
+              fontSize: 14,
+              color: "rgba(255,255,255,0.65)",
+              margin: 0,
+              maxWidth: 640,
+              lineHeight: 1.6,
+            }}
+          >
+            Streamlit Community Cloud now requires a one-click sign-in for every viewer,
+            which iframes can&apos;t complete. The dashboard itself is unchanged — click through
+            to view par yields, auctions, buyer mix (with the new noncompetitive column), and
+            regime chips in a full-page view.
+          </p>
+          <div
+            style={{
+              marginTop: 10,
+              fontSize: 14,
+              fontWeight: 700,
+              color: "#05050f",
+              background: "#34d399",
+              padding: "12px 24px",
+              borderRadius: 8,
+              letterSpacing: "0.01em",
+            }}
+          >
+            Launch dashboard ↗
+          </div>
+          <div
+            style={{
+              fontSize: 11,
+              color: "rgba(255,255,255,0.45)",
+              marginTop: 6,
+              maxWidth: 720,
+            }}
+          >
+            Opens {new URL(EMBED_URL).host} in a new tab. Data refreshes 4×/day
+            (05:00 / 11:35 / 13:05 / 17:00 ET) plus staged auction windows (12:00 / 13:00 ET).
+          </div>
+        </a>
       </div>
     </main>
   );
